@@ -1,0 +1,38 @@
+Type MedicamentService=Classe
+Debut
+      prive static medicaments:TabMedicaments
+      prive static nbreMedoc:entier
+
+      prive MedicamentService()
+      Debut
+      Fin
+
+      public static procedure initialize ()
+      Debut
+          MedicamentService.nbreMedoc←0
+      Fin
+
+     public static fonction addMedicament(D medicament:Medicament):booleen
+     Debut
+        si(MedicamentService.nbreMedoc<100) alors
+              MedicamentService.nbreMedoc←MedicamentService.nbreMedoc+1 
+              MedicamentService.medicaments[MedicamentService.nbreMedoc] ←medicament
+              retourner Vrai
+       Fsi
+        retourner Faux
+     Fin
+
+     public static procedure getAllMedicaments(D/R allMedicament:TabMedicaments)
+     var 
+          i:entier
+     Debut
+          pour(i←1;i<=MedicamentService.nbreMedoc;i←i+1) faire
+               allMedicament[i] ← MedicamentService.medicaments[i]
+          Fpour
+     Fin
+
+     public static fonction getNbreMedoc():entier
+     Debut
+          retourner MedicamentService.nbreMedoc
+     Fin
+FinClasse

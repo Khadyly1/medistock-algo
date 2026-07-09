@@ -1,0 +1,47 @@
+Type MedicamentView=Classe
+Debut
+    public static fonction saisieMedicament():Medicament
+    var 
+        medicament:Medicament
+        code,nom:chaine 
+        prix:reel
+        stock:entier
+
+    public MedicamentView()
+    Debut
+    Fin
+
+    Debut
+        Faire 
+             Ecrire ("Entrer le code du medicament :")
+             lire(code)
+        Tantque(code=””)
+
+        Faire 
+             Ecrire ("Entrer le nom du medicament :")
+             lire(nom)
+        Tantque(nom=””)
+        
+        Faire
+             Ecrire ("Entrer le prix :")
+             lire(prix)
+        Tantque(prix<=0)
+
+        Faire
+             Ecrire ("Entrer le stock initial :")
+             lire(stock)
+        Tantque(stock<0)
+
+        medicament←new Medicament(code,nom,prix,stock)
+        retourner medicament
+    Fin
+
+    public static procedure afficheMedicaments(D medicaments:TabMedicaments,N:entier)
+    var 
+         i:entier
+    Debut
+         pour(i←1;i<=N;i←i+1) faire
+              Ecrire(medicaments[i].toString())
+         Fpour
+    Fin
+FinClasse

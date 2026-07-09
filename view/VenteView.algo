@@ -1,0 +1,42 @@
+Type VenteView=Classe
+Debut
+    public static fonction saisieVente():Vente
+    var 
+        vente:Vente
+        codeVente:chaine 
+        quantite:entier
+        montant:reel
+
+    public VenteView()
+    Debut
+    Fin
+
+    Debut
+        Faire 
+             Ecrire ("Entrer le code de la vente :")
+             lire(codeVente)
+        Tantque(codeVente="")
+
+        Faire 
+             Ecrire ("Entrer la quantite :")
+             lire(quantite)
+        Tantque(quantite<=0)
+        
+        Faire
+             Ecrire ("Entrer le montant total :")
+             lire(montant)
+        Tantque(montant<0)
+
+        vente<-new Vente(codeVente,quantite,montant)
+        retourner vente
+    Fin
+
+    public static procedure afficheVentes(D ventes:TabVentes,N:entier)
+    var 
+         i:entier
+    Debut
+         pour(i←1;i<=N;i←i+1) faire
+              Ecrire(ventes[i].toString())
+         Fpour
+    Fin
+FinClasse

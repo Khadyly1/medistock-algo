@@ -1,0 +1,38 @@
+Type VenteService=Classe
+Debut
+      prive static ventes:TabVentes
+      prive static nbreVente:entier
+
+      prive VenteService()
+      Debut
+      Fin
+
+      public static procedure initialize ()
+      Debut
+          VenteService.nbreVente←0
+      Fin
+
+     public static fonction addVente(D vente:Vente):booleen
+     Debut
+        si(VenteService.nbreVente<100) alors
+              VenteService.nbreVente←VenteService.nbreVente+1 
+              VenteService.ventes[VenteService.nbreVente] ←vente
+              retourner Vrai
+       Fsi
+        retourner Faux
+     Fin
+
+     public static procedure getAllVentes(D/R allVente:TabVentes)
+     var 
+          i:entier
+     Debut
+          pour(i←1;i<=VenteService.nbreVente;i←i+1) faire
+               allVente[i] ← VenteService.ventes[i]
+          Fpour
+     Fin
+
+     public static fonction getNbreVente():entier
+     Debut
+          retourner VenteService.nbreVente
+     Fin
+FinClasse

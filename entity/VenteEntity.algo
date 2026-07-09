@@ -1,0 +1,70 @@
+Type Vente=Classe
+Debut 
+   prive id :entier 
+   prive codeVente :chaine 
+   prive quantite:entier
+   prive montant:reel
+   prive static cpt:entier
+
+   public Vente()
+   Debut
+       Vente.cpt <-Vente.cpt+1
+       this.id<-Vente.cpt
+   Fin
+
+   public Vente(D codeVente:chaine,quantite:entier,montant:reel)
+   Debut
+       Vente.cpt<- Vente.cpt+1
+       this.id←Vente.cpt
+       this.setCodeVente(codeVente)
+       this.setQuantite(quantite)
+       this.setMontant(montant)
+   Fin
+
+   public fonction getCodeVente():chaine
+   Debut
+        retourner this.codeVente
+   Fin
+
+   public procedure setCodeVente(D codeVente:chaine)
+   Debut
+       si(codeVente!="") alors 
+          this.codeVente=codeVente
+       Sinon
+          Exception("Le code vente est obligatoire")
+       Fsi
+   Fin
+
+   public fonction getQuantite():entier
+   Debut
+        retourner this.quantite
+   Fin
+
+   public procedure setQuantite(D quantite:entier)
+   Debut
+       si(quantite>0) alors 
+          this.quantite=quantite
+       Sinon
+          Exception("La quantite doit etre superieure a 0")
+       Fsi
+   Fin
+
+   public fonction getMontant():reel
+   Debut
+        retourner this.montant
+   Fin
+
+   public procedure setMontant(D montant:reel)
+   Debut
+       si(montant>=0) alors 
+          this.montant=montant
+       Sinon
+          Exception("Le montant ne peut pas etre negatif")
+       Fsi
+   Fin
+
+   public fonction toString():chaine
+   Debut
+        retourner "Code Vente : "+this.codeVente+" Quantite : "+this.quantite+" Montant : "+this.montant"
+   Fin
+FinClasse

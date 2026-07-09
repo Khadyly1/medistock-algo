@@ -1,0 +1,86 @@
+Type Medicament=Classe
+Debut 
+   prive id :entier 
+   prive code :chaine 
+   prive nom:chaine
+   prive prix:reel
+   prive stock:entier
+   prive static cpt:entier
+
+   public Medicament()
+   Debut
+       Medicament.cpt<- Medicament.cpt+1
+       this.id<-Medicament.cpt
+   Fin
+
+   public Medicament(D code,nom:chaine,prix:reel,stock:entier)
+   Debut
+       Medicament.cpt<- Medicament.cpt+1
+       this.id<-Medicament.cpt
+       this.setCode(code)
+       this.setNom(nom)
+       this.setPrix(prix)
+       this.setStock(stock)
+   Fin
+
+   public fonction getCode():chaine
+   Debut
+        retourner this.code
+   Fin
+
+   public procedure setCode(D code:chaine)
+   Debut
+       si(code!="") alors 
+          this.code=code
+       Sinon
+          Exception("Le Code est obligatoire")
+       Fsi
+   Fin
+
+   public fonction getNom():chaine
+   Debut
+        retourner this.nom
+   Fin
+
+   public procedure setNom(D nom:chaine)
+   Debut
+       si(nom!="") alors 
+          this.nom=nom
+       Sinon
+          Exception("Le Nom est obligatoire")
+       Fsi
+   Fin
+
+   public fonction getPrix():reel
+   Debut
+        retourner this.prix
+   Fin
+
+   public procedure setPrix(D prix:reel)
+   Debut
+       si(prix>0) alors 
+          this.prix=prix
+       Sinon
+          Exception("Le Prix doit etre superieur a 0")
+       Fsi
+   Fin
+
+   public fonction getStock():entier
+   Debut
+        retourner this.stock
+   Fin
+
+   public procedure setStock(D stock:entier)
+   Debut
+       si(stock>=0) alors 
+          this.stock=stock
+       Sinon
+          Exception("Le Stock ne peut pas etre negatif")
+       Fsi
+   Fin
+
+   public fonction toString():chaine
+   Debut
+        retourner "Code : "+this.code+" Nom : "+this.nom+" Prix : "+this.prix+" Stock : "+this.stock"
+   Fin
+FinClasse

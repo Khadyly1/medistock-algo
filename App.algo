@@ -1,0 +1,44 @@
+Type App=Classe
+Debut
+    prive App()
+    Debut 
+    Fin
+
+    public static procedure principal()
+    var
+        choice, loop: entier
+        medicament:Medicament
+        vente:Vente
+        allMedicaments:TabMedicaments
+        allVentes:TabVentes
+    Debut
+        MedicamentService.initialize()
+        VenteService.initialize()
+        loop <- 1
+        Tantque(loop = 1)
+            Ecrire("1: Enregistrer Medicament")
+            Ecrire("2: Lister Medicaments")
+            Ecrire("3: Enregistrer Vente")
+            Ecrire("4: Lister Ventes")
+            Ecrire("5: Quitter")
+            lire(choice)
+
+            cas(choice)
+                1 : 
+                    medicament<-MedicamentView.saisieMedicament()
+                    MedicamentService.addMedicament(medicament)
+                2 :
+                    MedicamentService.getAllMedicaments(allMedicaments)
+                    MedicamentView.afficheMedicaments(allMedicaments,MedicamentService.getNbreMedoc())
+                3 : 
+                    vente<- VenteView.saisieVente()
+                    VenteService.addVente(vente)
+                4 :
+                    VenteService.getAllVentes(allVentes)
+                    VenteView.afficheVentes(allVentes,VenteService.getNbreVente())
+                5 :
+                    loop ← 0
+            FinCas
+        FinTantque
+    Fin
+FinClasse
